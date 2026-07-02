@@ -1,0 +1,97 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String   @id @default(cuid())
+  name      String
+  email     String   @unique
+  avatar    String   @default("")
+  bio       String   @default("")
+  role      String   @default("freelancer") // "freelancer" | "client" | "both"
+  title     String   @default("")
+  hourlyRate Int     @default(0)
+  location  String   @default("")
+  skills    String   @default("") // JSON array of skills
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  jobs       Job[]       @relation("ClientJobs")
+  responses  Response[]
+  portfolios Portfolio[]
+  ratingsGiven  Rating[] @relation("RatingGiven")
+  ratingsReceived Rating[] @relation("RatingReceived")
+}
+
+model Category {
+  id          String @id @default(cuid())
+  name        String @unique
+  slug        String @unique
+  icon        String @default("")
+  description String @default("")
+  jobCount    Int    @default(0)
+}
+
+model Job {
+  id          String   @id @default(cuid())
+  title       String
+  description String
+  category    String   @default("")
+  budget      Int      @default(0)
+  budgetType  String   @default("fixed") // "fixed" | "hourly"
+  deadline    String   @default("")
+  status      String   @default("open") // "open" | "in_progress" | "completed" | "cancelled"
+  skills      String   @default("") // JSON array
+  clientId    String
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  client    User       @relation("ClientJobs", fields: [clientId], references: [id])
+  responses Response[]
+}
+
+model Response {
+  id        String   @id @default(cuid())
+  message   String
+  price     Int      @default(0)
+  duration  String   @default("")
+  status    String   @default("pending") // "pending" | "accepted" | "rejected"
+  jobId     String
+  freelancerId String
+  createdAt DateTime @default(now())
+
+  job        Job      @relation(fields: [jobId], references: [id])
+  freelancer User     @relation(fields: [freelancerId], references: [id])
+}
+
+model Portfolio {
+  id            String   @id @default(cuid())
+  title         String
+  description   String   @default("")
+  imageUrl      String   @default("")
+  projectUrl    String   @default("")
+  category      String   @default("")
+  technologies String   @default("") // JSON array
+  freelancerId String
+  createdAt     DateTime @default(now())
+
+  freelancer User @relation(fields: [freelancerId], references: [id])
+}
+
+model Rating {
+  id            String   @id @default(cuid())
+  score         Int      // 1-5
+  review        String   @default("")
+  raterId       String
+  ratedId       String
+  jobId         String   @default("")
+  createdAt     DateTime @default(now())
+
+  rater User @relation("RatingGiven", fields: [raterId], references: [id])
+  rated User @relation("RatingReceived", fields: [ratedId], references: [id])
+}
