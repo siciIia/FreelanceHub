@@ -257,7 +257,7 @@ const getCategoryIcon = (slug: string, categories: Category[]) => {
   return cat ? cat.icon : '📋';
 };
 
-const getCategoryColor = (name: string) => {
+const getCategoryColor = (slug: string) => {
   const colors: Record<string, string> = {
     'Веб-разработка': 'bg-rose-100 text-rose-800 dark:bg-rose-900/40 dark:text-rose-300',
     'Дизайн': 'bg-purple-100 text-purple-800 dark:bg-purple-900/40 dark:text-purple-300',
@@ -268,7 +268,7 @@ const getCategoryColor = (name: string) => {
     'AI и Machine Learning': 'bg-violet-100 text-violet-800 dark:bg-violet-900/40 dark:text-violet-300',
     'DevOps': 'bg-lime-100 text-lime-800 dark:bg-lime-900/40 dark:text-lime-300',
   };
-  return colors[name] || 'bg-gray-100 text-gray-800 dark:bg-gray-800 dark:text-gray-300';
+  return colors[slug] || 'bg-gray-100 text-gray-800 dark:bg-gray-800 dark:text-gray-300';
 };
 
 const roleBadgeConfig: Record<string, { label: string; className: string }> = {
@@ -315,12 +315,12 @@ const containerVariants = {
 
 const itemVariants = {
   hidden: { opacity: 0, y: 20 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.4, ease: 'easeOut' } },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.4, ease: 'easeOut' as const } },
 };
 
 const modalVariants = {
   hidden: { opacity: 0, scale: 0.95, y: 10 },
-  visible: { opacity: 1, scale: 1, y: 0, transition: { duration: 0.3, ease: 'easeOut' } },
+  visible: { opacity: 1, scale: 1, y: 0, transition: { duration: 0.3, ease: 'easeOut' as const } },
   exit: { opacity: 0, scale: 0.95, y: 10, transition: { duration: 0.2 } },
 };
 

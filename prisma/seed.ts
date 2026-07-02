@@ -15,6 +15,18 @@ async function main() {
   const pavel = await db.user.create({ data: { name: 'Павел Громов', email: 'pavel-client@example.com', role: 'client', title: 'CTO', location: 'Санкт-Петербург', bio: 'Техническое руководство и поиск подрядчиков.', avatar: 'https://api.dicebear.com/9.x/avataaars/svg?seed=PavelGromov' } })
   const anna = await db.user.create({ data: { name: 'Анна Белова', email: 'anna-client@example.com', role: 'client', title: 'Маркетолог', location: 'Казань', bio: 'Нужны дизайн и контент.', avatar: 'https://api.dicebear.com/9.x/avataaars/svg?seed=AnnaBelova' } })
 
+   // --- Categories ---
+  await db.category.createMany({ data: [
+    { name: 'AI и Machine Learning', slug: 'ai-ml', icon: '🤖', description: 'Проекты на базе искусственного интеллекта' },
+    { name: 'DevOps', slug: 'devops', icon: '🔧', description: 'Автоматизация, CI/CD, инфраструктура' },
+    { name: 'Анимация и видео', slug: 'animation-video', icon: '🎬', description: 'Создание анимаций и видеоматериалов' },
+    { name: 'Веб-разработка', slug: 'web-development', icon: '💻', description: 'Сайты, веб-приложения, SPA' },
+    { name: 'Дизайн', slug: 'design', icon: '🎨', description: 'UI/UX, графический дизайн, брендинг' },
+    { name: 'Копирайтинг', slug: 'copywriting', icon: '✍️', description: 'Тексты, статьи, контент' },
+    { name: 'Маркетинг', slug: 'marketing', icon: '📈', description: 'SMM, SEO, рекламные кампании' },
+    { name: 'Мобильная разработка', slug: 'mobile-development', icon: '📱', description: 'iOS, Android, Flutter, React Native' },
+  ] })
+  
   const jobs = [
     { title: 'Разработка Flutter-приложения для доставки еды', description: 'Мобильное приложение для доставки еды с каталогом, корзиной и оплатой.', category: 'Мобильная разработка', budget: 150000, budgetType: 'fixed', deadline: '2 месяца', clientId: pavel.id, skills: JSON.stringify(['Flutter', 'Dart', 'Firebase', 'REST API']) },
     { title: 'Разработка SPA для CRM-системы', description: 'Одностраничное приложение для CRM. Модули: клиенты, сделки, задачи, аналитика.', category: 'Веб-разработка', budget: 200000, budgetType: 'fixed', deadline: '3 месяца', clientId: ivan.id, skills: JSON.stringify(['React', 'TypeScript', 'Tailwind CSS']) },
