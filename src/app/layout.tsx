@@ -18,9 +18,6 @@ export const metadata: Metadata = {
   description: "Найдите лучших фрилансеров или работу мечты. Крупнейшая русскоязычная платформа для удалённой работы.",
   keywords: ["фриланс", "удалённая работа", "фрилансеры", "заказы", "FreelanceHub"],
   authors: [{ name: "FreelanceHub" }],
-  icons: {
-    icon: "https://z-cdn.chatglm.cn/z-ai/static/logo.svg",
-  },
   openGraph: {
     title: "FreelanceHub — Платформа для фрилансеров",
     description: "Найдите лучших фрилансеров или работу мечты",
